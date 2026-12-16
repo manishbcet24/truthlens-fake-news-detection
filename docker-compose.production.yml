@@ -1,0 +1,41 @@
+# Production template: MySQL must be a managed/external database. TLS terminates
+# at the platform ingress; keep backend and ML ports private to this network.
+services:
+  ml-service:
+    build: ./ml-service
+    restart: unless-stopped
+    environment:
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?Set ML_SERVICE_TOKEN through secret management}
+      MAX_NEWS_TEXT_LENGTH: ${MAX_NEWS_TEXT_LENGTH:-5000}
+    expose: ["8000"]
+    logging: { options: { max-size: "10m", max-file: "5" } }
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env.production
+    depends_on:
+      ml-service: { condition: service_healthy }
+    expose: ["8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health/ready"]
+      interval: 30s
+      timeout: 5s
+      start_period: 50s
+      retries: 5
+    logging: { options: { max-size: "10m", max-file: "5" } }
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["8088:80"]
+    logging: { options: { max-size: "10m", max-file: "5" } }
+
+networks:
+  default:
+    internal: false

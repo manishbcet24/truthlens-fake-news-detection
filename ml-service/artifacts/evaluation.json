@@ -1,0 +1,167 @@
+{
+  "model_version": "truthlens-v1-e1342597b196",
+  "selected_algorithm": "LogisticRegression",
+  "vectorizer": "TF-IDF word n-grams (1, 2), max_features=100000",
+  "preprocessing": "NLTK RegexpTokenizer + English Snowball stemming; keep negation",
+  "selection_criterion": "highest validation macro F1; Logistic Regression breaks exact ties",
+  "seed": 42,
+  "split": {
+    "train": 68740,
+    "validation": 14730,
+    "test": 14730,
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "stratified": true
+  },
+  "class_counts": {
+    "REAL": 57297,
+    "FAKE": 40903
+  },
+  "candidate_validation_metrics": {
+    "LogisticRegression": {
+      "accuracy": 0.9562118126272913,
+      "precision_macro": 0.9584031899261147,
+      "recall_macro": 0.9516548115339702,
+      "f1_macro": 0.9546388058247214,
+      "f1_weighted": 0.9560495228259324,
+      "class_report": {
+        "FAKE": {
+          "precision": 0.9690704032809296,
+          "recall": 0.9243683781581092,
+          "f1-score": 0.9461917076833236,
+          "support": 6135.0
+        },
+        "REAL": {
+          "precision": 0.9477359765712998,
+          "recall": 0.9789412449098313,
+          "f1-score": 0.9630859039661192,
+          "support": 8595.0
+        },
+        "accuracy": 0.9562118126272913,
+        "macro avg": {
+          "precision": 0.9584031899261147,
+          "recall": 0.9516548115339702,
+          "f1-score": 0.9546388058247214,
+          "support": 14730.0
+        },
+        "weighted avg": {
+          "precision": 0.9566217001194043,
+          "recall": 0.9562118126272913,
+          "f1-score": 0.9560495228259324,
+          "support": 14730.0
+        }
+      },
+      "confusion_matrix_labels_fake_real": [
+        [
+          5671,
+          464
+        ],
+        [
+          181,
+          8414
+        ]
+      ]
+    },
+    "RandomForest": {
+      "accuracy": 0.9549219280380177,
+      "precision_macro": 0.9568659185884314,
+      "recall_macro": 0.9504795390508213,
+      "f1_macro": 0.9533184421534937,
+      "f1_weighted": 0.954763341521966,
+      "class_report": {
+        "FAKE": {
+          "precision": 0.9664109121909633,
+          "recall": 0.9238793806030969,
+          "f1-score": 0.9446666666666667,
+          "support": 6135.0
+        },
+        "REAL": {
+          "precision": 0.9473209249858996,
+          "recall": 0.9770796974985456,
+          "f1-score": 0.9619702176403208,
+          "support": 8595.0
+        },
+        "accuracy": 0.9549219280380177,
+        "macro avg": {
+          "precision": 0.9568659185884314,
+          "recall": 0.9504795390508213,
+          "f1-score": 0.9533184421534937,
+          "support": 14730.0
+        },
+        "weighted avg": {
+          "precision": 0.9552718463370921,
+          "recall": 0.9549219280380177,
+          "f1-score": 0.954763341521966,
+          "support": 14730.0
+        }
+      },
+      "confusion_matrix_labels_fake_real": [
+        [
+          5668,
+          467
+        ],
+        [
+          197,
+          8398
+        ]
+      ]
+    }
+  },
+  "selected_test_metrics": {
+    "accuracy": 0.9539714867617108,
+    "precision_macro": 0.9555887968184285,
+    "recall_macro": 0.9497398051276792,
+    "f1_macro": 0.9523613941020199,
+    "f1_weighted": 0.9538228445294645,
+    "class_report": {
+      "FAKE": {
+        "precision": 0.963642541624193,
+        "recall": 0.924380704041721,
+        "f1-score": 0.9436033937780736,
+        "support": 6136.0
+      },
+      "REAL": {
+        "precision": 0.947535052012664,
+        "recall": 0.9750989062136374,
+        "f1-score": 0.9611193944259663,
+        "support": 8594.0
+      },
+      "accuracy": 0.9539714867617108,
+      "macro avg": {
+        "precision": 0.9555887968184285,
+        "recall": 0.9497398051276792,
+        "f1-score": 0.9523613941020199,
+        "support": 14730.0
+      },
+      "weighted avg": {
+        "precision": 0.9542448657435766,
+        "recall": 0.9539714867617108,
+        "f1-score": 0.9538228445294645,
+        "support": 14730.0
+      }
+    },
+    "confusion_matrix_labels_fake_real": [
+      [
+        5672,
+        464
+      ],
+      [
+        214,
+        8380
+      ]
+    ]
+  },
+  "confidence_note": "predict_proba values are model probabilities and have not been calibration-validated",
+  "dataset": {
+    "id": "fauxNeuz/RealFakeNews",
+    "revision": "8deba33",
+    "license": "CC-BY-NC-SA-4.0",
+    "accessed_on": "2026-12-16",
+    "sha256": "e1342597b1966ef7342136407b2d34f08b4d9fe2f01d0bab167b1cede08a59ee",
+    "usable_rows_after_validation_and_deduplication": 98200
+  },
+  "evaluated_at": "2026-12-16T13:03:25.717976+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "model_version": "truthlens-v1-e1342597b196",
+  "selected_algorithm": "LogisticRegression",
+  "classes": [
+    "FAKE",
+    "REAL"
+  ],
+  "dataset_id": "fauxNeuz/RealFakeNews",
+  "dataset_revision": "8deba33",
+  "dataset_license": "CC-BY-NC-SA-4.0",
+  "dataset_sha256": "e1342597b1966ef7342136407b2d34f08b4d9fe2f01d0bab167b1cede08a59ee"
+}

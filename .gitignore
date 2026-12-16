@@ -1,0 +1,27 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+!.env.production.example
+frontend/.env.local
+frontend/.env.*.local
+
+# Build outputs and caches
+/work/
+node_modules/
+frontend/dist/
+frontend/coverage/
+backend/target/
+ml-service/.venv/
+**/__pycache__/
+*.py[cod]
+ml-service/.pytest_cache/
+ml-service/artifacts/*.joblib
+ml-service/data/raw/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
