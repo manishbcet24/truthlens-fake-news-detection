@@ -34,6 +34,8 @@ TruthLens is a coursework full-stack news text classification application built 
 
 ## Local setup
 
+To use MySQL Server installed on the Windows host instead of the Compose database, follow [local MySQL setup](docs/local-mysql-setup.md). The local launcher points Spring Boot at `127.0.0.1:3306`; Flyway creates the tables at backend startup.
+
 Copy `.env.example` to `.env`, replace every placeholder privately, and prepare model artifacts before running Compose:
 
 ```powershell
